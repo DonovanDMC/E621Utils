@@ -29,6 +29,11 @@ const tags = new Set([
     "black_muzzle"
 ]);
 
+// edit reasons for the always removed tags
+const reasons: Record<string, string> = {
+    invalid_tag: "[cleanup] Remove invalid_tag"
+};
+
 interface Conditional {
     /** used as the edit reason */
     reason?: string;
@@ -77,7 +82,7 @@ const cleanup: PostHandler = {
         const byReason = new Map<string | undefined, Array<string>>();
         for (const tag of matching(post)) {
             if (!await isTooBig(tag)) {
-                const reason = tags.has(tag) ? undefined : conditional[tag]!.reason;
+                const reason = tags.has(tag) ? reasons[tag] : conditional[tag]!.reason;
                 byReason.set(reason, [...byReason.get(reason) ?? [], tag]);
             }
         }
