@@ -12,6 +12,9 @@ import { isDirectRun } from "./util.js";
 import config from "../config.json" with { type: "json" };
 import { E621Stream, type ExtendedPost, type ForumPost, type ForumTopic, type PostVersion, type Recovery } from "e621stream";
 
+// a token from https://e621.stream/user is used over the api key when set, private events need it to have them turned on
+const streamToken = (config as { streamToken?: string; }).streamToken || null;
+
 const handlers: Array<PostHandler> = [discordCDNParams, ratios, cleanup];
 
 interface Job {
@@ -179,7 +182,7 @@ export async function startStream() {
     }
 
     stream = new E621Stream({
-        auth:          { username: config.authUser, apiKey: config.authKey },
+        auth:          streamToken ? { token: streamToken } : { username: config.authUser, apiKey: config.authKey },
         client:        "E621Utils",
         // STREAM_CURSOR can be an event id or a ms timestamp, for replaying by hand
         cursor:        process.env.STREAM_CURSOR ?? cursor ?? undefined,

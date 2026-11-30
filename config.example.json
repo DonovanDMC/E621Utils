@@ -2,6 +2,7 @@
   "authUser": "",
   "authKey": "",
   "token": "",
+  "streamToken": "",
   "guild": "",
   "tagsChannel": "",
   "mentionsChannel": "",
