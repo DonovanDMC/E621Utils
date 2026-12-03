@@ -9,7 +9,7 @@
         "chunk": "^0.0.3",
         "e621": "^3.7.0",
         "e621-export-downloader": "^1.1.4",
-        "e621stream": "^0.1.0",
+        "e621stream": "^0.2.0",
         "microjob": "^0.7.0",
         "oceanic.js": "^1.14.0",
       },
@@ -296,7 +296,7 @@
 
     "e621-openapi": ["e621-openapi@1.0.364", "", {}, "sha512-6DmgZ7jDOdyiyVanAU9n7WphKnv4uMlG+1X8NVr6qGSoXmDIEHLYfBlDbU/yAUj7+ZSM0AQ8TBxwB1F7lAHAag=="],
 
-    "e621stream": ["e621stream@0.1.0", "", {}, "sha512-7dhRyfUAtKlRlBKSajOKlEP8dGBhB3wZ3y7IdrvZeOFJ8ddQI+L8ywztAPfIKmFh8YPCWYK/+TJEAJFy5wdPCA=="],
+    "e621stream": ["e621stream@0.2.0", "", {}, "sha512-zX2/1Izfcxbc5BWpFOmIkk6gOWzX/QqSyoVLiXbfY/G2DX1kd9xrhZQ6GDUmHSazqy4DHu0MOks09Sm4eD+f+g=="],
 
     "electron-to-chromium": ["electron-to-chromium@1.5.334", "", {}, "sha512-mgjZAz7Jyx1SRCwEpy9wefDS7GvNPazLthHg8eQMJ76wBdGQQDW33TCrUTvQ4wzpmOrv2zrFoD3oNufMdyMpog=="],
 

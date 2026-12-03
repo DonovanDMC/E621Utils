@@ -180,6 +180,7 @@ export async function startStream() {
     if (DRY_RUN) {
         logger.info("[stream] Dry run, nothing will be edited");
     }
+    logger.info(`[stream] Connecting with ${streamToken ? "a stream token" : "an api key"}`);
 
     stream = new E621Stream({
         auth:          streamToken ? { token: streamToken } : { username: config.authUser, apiKey: config.authKey },
@@ -200,6 +201,7 @@ export async function startStream() {
         }
     });
     stream.on("recovery", logRecovery);
+    stream.on("advisory", ({ level, message, sunset, url }) => (level === "deprecated" ? logger.warn : logger.info)(`[stream] Advisory: ${message}${sunset ? ` (until ${sunset})` : ""}${url ? ` ${url}` : ""}`));
     stream.on("replayComplete", ({ events }) => logger.info(`[stream] Replayed ${events} events`));
     stream.on("reconnecting", ({ attempt, delayMS }) => logger.info(`[stream] Reconnecting in ${delayMS}ms (attempt ${attempt})`));
     stream.on("close", ({ code, reason, reconnecting }) => logger.info(`[stream] Closed (${code}: ${reason})${reconnecting ? "" : ", not reconnecting"}`));
