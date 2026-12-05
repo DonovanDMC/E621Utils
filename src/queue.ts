@@ -1,11 +1,24 @@
+import config from "../config.json" with { type: "json" };
+import RateLimiter from "@yiffy/ratelimiter";
 import { setTimeout } from "node:timers/promises";
 
-/** e621 rate limits requests to 2/sec (500ms); wait comfortably longer than that floor between requests. */
-const MIN_REQUEST_INTERVAL_MS = 700;
+/** used when the rate limit service can't be reached, e621 allows 2/sec (500ms) */
+const FALLBACK_INTERVAL_MS = 700;
+
+const limiter = new RateLimiter({ url: (config as { ratelimitURL?: string; }).ratelimitURL ||"http://ratelimit.local", source: "e621-utils" });
 
 export default class RequestQueue {
     private static processing = false;
     private static queue: Array<{ exec(this: void): Promise<unknown>; reject(this: void, reason?: unknown): void; resolve(this: void, value?: unknown): void; }> = [];
+
+    private static async wait() {
+        try {
+            await limiter.wait("e621.net");
+        } catch (err) {
+            console.warn("[queue] Rate limit service failed, falling back to local spacing:", err);
+            await setTimeout(FALLBACK_INTERVAL_MS);
+        }
+    }
 
     private static async run() {
         if (this.processing || this.queue.length === 0) {
@@ -13,15 +26,10 @@ export default class RequestQueue {
         }
 
         this.processing = true;
-        const start = Date.now();
         const entry = this.queue.shift();
         if (entry) {
+            await this.wait();
             await entry.exec().then(entry.resolve, entry.reject);
-            const time = Date.now() - start;
-            const diff = Math.max(0, MIN_REQUEST_INTERVAL_MS - time);
-            if (diff > 0) {
-                await setTimeout(diff);
-            }
         }
         this.processing = false;
         void this.run();

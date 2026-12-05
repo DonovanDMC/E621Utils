@@ -1,6 +1,7 @@
 import { getClosestMilestone, getMilestoneTime, readCache, writeCache } from "./cache.js";
 import { discord, e621 } from "./clients.js";
 import logger from "./logger.js";
+import RequestQueue from "./queue.js";
 import { getFileURL, isDirectRun } from "./util.js";
 import config from "../config.json" with { type: "json" };
 
@@ -24,7 +25,7 @@ async function notify(id: number) {
 export async function runMilestones() {
     let time = 5 * 60 * 1000;
     try {
-        const [post] = await e621.posts.search({ limit: 1 });
+        const [post] = await RequestQueue.add(() => e621.posts.search({ limit: 1 }));
         const milestone = getClosestMilestone(post!.id);
         const cache = await readCache();
         if (milestone > cache.lastMilestone) {

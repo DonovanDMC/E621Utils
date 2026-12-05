@@ -11,5 +11,6 @@
   "dmailsChannel": "",
   "revertsChannel": "",
   "mysavesURL": "https://saves.furry.cool",
-  "mysavesApiKey": ""
+  "mysavesApiKey": "",
+  "ratelimitURL": "http://ratelimit.local"
 }

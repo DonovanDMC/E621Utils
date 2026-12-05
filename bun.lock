@@ -6,6 +6,7 @@
       "name": "e621-utils",
       "dependencies": {
         "@uwu-codes/status-server": "^1.0.1",
+        "@yiffy/ratelimiter": "^0.1.0",
         "chunk": "^0.0.3",
         "e621": "^3.7.0",
         "e621-export-downloader": "^1.1.4",
@@ -189,6 +190,8 @@
     "@uwu-codes/status-server": ["@uwu-codes/status-server@1.0.1", "", { "dependencies": { "commander": "10.0.1" }, "bin": { "status-server": "bin/cli.mjs" } }, "sha512-+BFrAHz8D+ysNHJbcTTScNz9Hi/yPEe8skoa0dh1FNNk0X7GaBecnlo/jbWGSBfBxAaSO7ADg9i1mbtjJNVV7g=="],
 
     "@uwu-codes/tsconfig": ["@uwu-codes/tsconfig@1.0.14", "", { "dependencies": { "typescript": "5.9.3" }, "optionalDependencies": { "@swc/core": "1.15.24", "@swc/helpers": "0.5.21", "ts-node": "10.9.2" } }, "sha512-mVU1AksEeKARq67PzaDzThyfaUh0d3QEPTlm7aAyEfzQ+hwTDQaeoq91RJjMvqnm6GKFCPOSAPIwonXrsivnLg=="],
+
+    "@yiffy/ratelimiter": ["@yiffy/ratelimiter@0.1.0", "", {}, "sha512-c4VUvGbeOtXjl/Pz1Xs/BM0P03HAXHr+SMj/N+cno0zywFjFt33qmY/9tdS0/TuwCDA0dZQpP85ro311XnB9Vw=="],
 
     "acorn": ["acorn@8.16.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw=="],
 

@@ -1,5 +1,6 @@
 import { e621 } from "./clients.js";
 import { getBlips, getComments, getForumPosts } from "./mentions.js";
+import RequestQueue from "./queue.js";
 import { dataDir, exists } from "./util.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
@@ -61,7 +62,7 @@ export function getClosestMilestone(id: number) {
 }
 
 export async function getLatestMilestone() {
-    const [post] = await e621.posts.search({ limit: 1 });
+    const [post] = await RequestQueue.add(() => e621.posts.search({ limit: 1 }));
     return getClosestMilestone(post!.id);
 }
 
